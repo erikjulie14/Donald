@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Studio Code</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- title bar -->
+  <div id="titlebar">
+
+    <div class="tb-icon">
+      <!-- VS Code logo SVG (copied from the internet) -->
+      <svg viewBox="0 0 100 100" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+        <mask id="msk">
+          <rect width="100" height="100" fill="white"/>
+          <path d="M70.9 10.8L37.2 41.7 15.5 25.5 5 31.3v37.4l10.5 5.8 21.8-16.2 33.6 30.9L95 83.1V16.9z" fill="black"/>
+        </mask>
+        <path d="M95 16.9L70.9 10.8 37.2 41.7 15.5 25.5 5 31.3v37.4l10.5 5.8 21.8-16.2 33.6 30.9L95 83.1V16.9z"
+              fill="#007ACC" mask="url(#msk)"/>
+        <path d="M5 31.3l10.5-5.8 21.8 16.2-21.8 16.2L5 52z" fill="#1ba1e2"/>
+        <path d="M5 68.7l10.5 5.8 21.8-16.2V41.7L15.5 57.9 5 52z" fill="#0065a9"/>
+        <path d="M70.9 10.8l24.1 6.1v66.2l-24.1 6.1V10.8z" fill="#1ba1e2"/>
+      </svg>
+    </div>
+
+    <div class="tb-menus">
+      <div class="tb-menu">File</div>
+      <div class="tb-menu">Edit</div>
+      <div class="tb-menu">Selection</div>
+      <div class="tb-menu">View</div>
+      <div class="tb-menu">Go</div>
+      <div class="tb-menu">Run</div>
+      <div class="tb-menu">Terminal</div>
+      <div class="tb-menu">Help</div>
+    </div>
+
+    <div class="tb-title">Tobenna Olugbue Donald — Visual Studio Code</div>
+
+    <div class="tb-controls">
+      <div class="tb-btn" title="minimize">
+        <svg viewBox="0 0 11 11"><path d="M11 4.399V5.4H0V4.399h11z" fill="currentColor"/></svg>
+      </div>
+      <div class="tb-btn" title="maximize">
+        <svg viewBox="0 0 11 11"><path d="M7.9 2.1h-7v7h7v-7zm-1 6H1.9V3.1h5v5z" fill="currentColor"/></svg>
+      </div>
+      <div class="tb-btn close" title="close">
+        <svg viewBox="0 0 11 11"><path d="M6.279 5.5L11 10.221l-.779.779L5.5 6.279.779 11 0 10.221 4.721 5.5 0 .779.779 0 5.5 4.721 10.221 0 11 .779z" fill="currentColor"/></svg>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- main body -->
+  <div id="main">
+
+    <!-- activity bar on the left -->
+    <div id="activitybar">
+      <div class="act-top">
+
+        <!-- explorer icon -->
+        <div class="act-icon active" onclick="setActive(this)" title="Explorer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 7h4l2-3h10v13H3V7z" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- search icon -->
+        <div class="act-icon" onclick="setActive(this)" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- source control icon -->
+        <div class="act-icon" onclick="setActive(this)" title="Source Control">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="6" cy="6" r="2"/>
+            <circle cx="6" cy="18" r="2"/>
+            <circle cx="18" cy="9" r="2"/>
+            <path d="M6 8v8M6 8c0 0 12-3 12 1" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- run/debug icon -->
+        <div class="act-icon" onclick="setActive(this)" title="Run and Debug">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="8" r="3"/>
+            <path d="M9 11H8a5 5 0 0 0-5 5v1h18v-1a5 5 0 0 0-5-5h-1" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- extensions icon -->
+        <div class="act-icon" onclick="setActive(this)" title="Extensions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="9" height="9" rx="1"/>
+            <rect x="13" y="2" width="9" height="9" rx="1"/>
+            <rect x="2" y="13" width="9" height="9" rx="1"/>
+            <path d="M13 17.5h9M17.5 13v9" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+      </div>
+
+      <div class="act-bottom">
+        <!-- account -->
+        <div class="act-icon" title="Accounts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <!-- settings -->
+        <div class="act-icon" title="Manage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- sidebar / file explorer -->
+    <div id="sidebar">
+      <div class="sidebar-title">Explorer</div>
+
+      <div class="sidebar-scroll">
+
+        <!-- open editors section -->
+        <div class="tree-section" onclick="toggleSection('open-editors-list', 'arr-oe')">
+          <span class="section-arrow open" id="arr-oe">▶</span>
+          Open Editors
+        </div>
+        <div id="open-editors-list">
+          <div class="tree-row selected" style="padding-left: 28px;">
+            <div class="tree-file-icon">
+              <!-- js icon -->
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <rect width="16" height="16" rx="1" fill="#d4b000" opacity="0.18"/>
+                <text x="2" y="12.5" font-size="8.5" font-weight="700"
+                      font-family="Consolas,monospace" fill="#d4b000">JS</text>
+              </svg>
+            </div>
+            <span class="tree-label">main.js</span>
+          </div>
+        </div>
+
+        <!-- project folder section -->
+        <div class="tree-section" style="margin-top: 4px;" onclick="toggleSection('project-list', 'arr-proj')">
+          <span class="section-arrow open" id="arr-proj">▶</span>
+          TOBENNA DONALD
+        </div>
+        <div id="project-list">
+          <div class="tree-row selected" style="padding-left: 26px;">
+            <div class="tree-file-icon">
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <rect width="16" height="16" rx="1" fill="#d4b000" opacity="0.18"/>
+                <text x="2" y="12.5" font-size="8.5" font-weight="700"
+                      font-family="Consolas,monospace" fill="#d4b000">JS</text>
+              </svg>
+            </div>
+            <span class="tree-label">main.js</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- drag handle to resize sidebar -->
+    <div id="resize-handle"></div>
+
+    <!-- the actual editor -->
+    <div id="editor-area">
+
+      <!-- tabs -->
+      <div id="tabs">
+        <div class="tab active">
+          <div class="tab-icon">
+            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <rect width="16" height="16" rx="1" fill="#d4b000" opacity="0.18"/>
+              <text x="2" y="12.5" font-size="8.5" font-weight="700"
+                    font-family="Consolas,monospace" fill="#d4b000">JS</text>
+            </svg>
+          </div>
+          <span>main.js</span>
+          <div class="tab-close">✕</div>
+        </div>
+      </div>
+
+      <!-- breadcrumb path -->
+      <div id="breadcrumb">
+        <span class="bc">Tobenna</span>
+        <span class="bc-sep"> › </span>
+        <span class="bc current">main.js</span>
+      </div>
+
+      <!-- editor content + minimap -->
+      <div id="editor-wrap">
+
+        <div id="code-scroll">
+          <div id="code-inner">
+            <div id="gutter"></div>
+            <div id="code-lines"></div>
+          </div>
+        </div>
+
+        <!-- minimap on the right -->
+        <div id="minimap">
+          <canvas id="minimap-canvas"></canvas>
+          <div class="minimap-slider"></div>
+        </div>
+
+      </div>
+
+      <!-- panel resize handle -->
+      <div id="panel-resize"></div>
+
+      <!-- terminal panel -->
+      <div id="panel">
+
+        <div id="panel-tabs">
+          <div class="ptab" onclick="setPanelTab(this)">Problems</div>
+          <div class="ptab" onclick="setPanelTab(this)">Output</div>
+          <div class="ptab" onclick="setPanelTab(this)">Debug Console</div>
+          <div class="ptab active" onclick="setPanelTab(this)">Terminal</div>
+
+          <div class="panel-buttons">
+            <div class="pbtn" title="New Terminal">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <path d="M14.5 2h-13A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2zM6.5 11L4 8.5 6.5 6l1 1-2 1.5 2 1.5-1 1zm3 0H8V9h1.5v2z"/>
+              </svg>
+            </div>
+            <div class="pbtn" title="Kill Terminal">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 8.707l3.646 3.647.708-.707L8.707 8l3.647-3.646-.707-.708L8 7.293 4.354 3.646l-.707.708L7.293 8l-3.646 3.647.707.707z"/>
+              </svg>
+            </div>
+            <div class="pbtn" title="Close Panel" style="margin-left: 6px;">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <path d="M2 2h5v1H3v4H2V2zm9 0h3v5h-1V3h-4V2h2zm2 9h1v3h-3v-1h2v-2zM2 11h1v2h4v1H2v-3z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- terminal output -->
+        <div id="terminal">
+          <span class="t"><span class="t-prompt">Tobenna-Donald-Olugbue@DESKTOP-PC</span>:<span class="t-path">~25/SCI21/038</span><span class="t-muted"> (main)</span></span>
+          <span class="t"><span class="t-muted">$ </span><span class="t-cmd">node main.js</span></span>
+          <span class="t t-ok">Hello from main.js!</span>
+          <span class="t t-muted">Process exited with code 0.</span>
+          <span class="t"> </span>
+          <span class="t"><span class="t-muted">$ </span><span class="t-cursor"></span></span>
+        </div>
+
+      </div>
+
+    </div><!-- end editor area -->
+
+  </div><!-- end main -->
+
+  <!-- status bar at the bottom -->
+  <div id="statusbar">
+
+    <div class="st">
+      <svg viewBox="0 0 16 16" fill="currentColor">
+        <circle cx="5" cy="4" r="2"/>
+        <circle cx="11" cy="12" r="2"/>
+        <circle cx="11" cy="6" r="2"/>
+        <path d="M5 6v4a2 2 0 0 0 2 2h2M11 8V6" stroke="currentColor" fill="none" stroke-width="1.3"/>
+      </svg>
+      main
+    </div>
+
+    <div class="st">
+      <svg viewBox="0 0 16 16" fill="currentColor">
+        <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M7.5 4.5h1l-.2 5h-.6l-.2-5zM8 11a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/>
+      </svg>
+      0 &nbsp;
+      <svg viewBox="0 0 16 16" fill="currentColor">
+        <path d="M8.22 2a.25.25 0 0 0-.44 0L1.7 13.5a.25.25 0 0 0 .22.37h12.16a.25.25 0 0 0 .22-.37L8.22 2z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M9 11H7V9h2v2zm0-4H7V5h2v2z"/>
+      </svg>
+      0
+    </div>
+
+    <div class="st-right">
+      <div class="st" id="st-ln">Ln 1, Col 1</div>
+      <div class="st">Spaces: 2</div>
+      <div class="st">UTF-8</div>
+      <div class="st">LF</div>
+      <div class="st">JavaScript</div>
+    </div>
+
+  </div>
+
+</div><!-- end app -->
+
+<script>
+
+  // how many blank lines to show in the editor
+  var LINE_COUNT = 30;
+  var currentActiveLine = 1;
+
+  // build the empty editor (just line numbers, empty lines)
+  function buildEditor() {
+    var gutter = document.getElementById('gutter');
+    var lines  = document.getElementById('code-lines');
+
+    gutter.innerHTML = '';
+    lines.innerHTML  = '';
+
+    for (var i = 1; i <= LINE_COUNT; i++) {
+      // line number
+      var ln = document.createElement('span');
+      ln.className = 'ln' + (i === currentActiveLine ? ' active' : '');
+      ln.textContent = i;
+      gutter.appendChild(ln);
+
+      // code line (empty)
+      var cl = document.createElement('span');
+      cl.className = 'cl' + (i === currentActiveLine ? ' current' : '');
+      cl.innerHTML = '&nbsp;';
+      lines.appendChild(cl);
+    }
+  }
+
+  // clicking a line makes it active
+  document.getElementById('code-lines').addEventListener('click', function(e) {
+    var line = e.target.closest('.cl');
+    if (!line) return;
+
+    var allLines = document.querySelectorAll('#code-lines .cl');
+    var idx = Array.from(allLines).indexOf(line) + 1;
+    if (idx < 1) return;
+
+    currentActiveLine = idx;
+
+    allLines.forEach(function(l, i) {
+      l.className = 'cl' + (i + 1 === idx ? ' current' : '');
+    });
+
+    document.querySelectorAll('#gutter .ln').forEach(function(l, i) {
+      l.className = 'ln' + (i + 1 === idx ? ' active' : '');
+    });
+
+    document.getElementById('st-ln').textContent = 'Ln ' + idx + ', Col 1';
+  });
+
+  // draw the minimap - just coloured bars to look like code
+  function drawMinimap() {
+    var container = document.getElementById('minimap');
+    var canvas    = document.getElementById('minimap-canvas');
+
+    var W = container.offsetWidth;
+    var H = container.offsetHeight;
+
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width  = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+
+    var ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    // draw random-ish bars that look like syntax highlighted code
+    var colors = ['#9cdcfe', '#ce9178', '#c586c0', '#dcdcaa', '#6a9955', '#569cd6', '#4ec9b0'];
+    var lh = 2.5;
+
+    for (var i = 0; i < LINE_COUNT; i++) {
+      var y      = i * lh + 4;
+      var indent = [6, 16, 24, 10, 6][i % 5];
+      var len    = 10 + Math.abs(Math.sin(i * 1.3 + 0.5)) * (W - indent - 14);
+      var color  = colors[i % colors.length];
+
+      ctx.fillStyle   = color;
+      ctx.globalAlpha = 0.4 + (i % 2) * 0.15;
+      ctx.fillRect(indent, y, len, 1.2);
+    }
+
+    ctx.globalAlpha = 1;
+  }
+
+  // toggle sidebar sections open/closed
+  function toggleSection(id, arrowId) {
+    var el  = document.getElementById(id);
+    var arr = document.getElementById(arrowId);
+    if (!el) return;
+
+    if (el.style.display === 'none') {
+      el.style.display = '';
+      if (arr) arr.classList.add('open');
+    } else {
+      el.style.display = 'none';
+      if (arr) arr.classList.remove('open');
+    }
+  }
+
+  // activity bar icon click
+  function setActive(el) {
+    document.querySelectorAll('.act-icon').forEach(function(i) {
+      i.classList.remove('active');
+    });
+    el.classList.add('active');
+  }
+
+  // panel tab switching
+  function setPanelTab(el) {
+    document.querySelectorAll('.ptab').forEach(function(t) {
+      t.classList.remove('active');
+    });
+    el.classList.add('active');
+  }
+
+  // sidebar resize drag
+  var sbHandle   = document.getElementById('resize-handle');
+  var sbEl       = document.getElementById('sidebar');
+  var sbDragging = false;
+
+  sbHandle.addEventListener('mousedown', function(e) {
+    sbDragging = true;
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', function(e) {
+    if (!sbDragging) return;
+    var newW = Math.max(140, Math.min(450, e.clientX - 48));
+    sbEl.style.width = newW + 'px';
+  });
+
+  document.addEventListener('mouseup', function() {
+    sbDragging = false;
+  });
+
+  // panel resize drag
+  var pHandle   = document.getElementById('panel-resize');
+  var pEl       = document.getElementById('panel');
+  var editorEl  = document.getElementById('editor-area');
+  var pDragging = false;
+
+  pHandle.addEventListener('mousedown', function(e) {
+    pDragging = true;
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', function(e) {
+    if (!pDragging) return;
+    var rect = editorEl.getBoundingClientRect();
+    var newH = Math.max(60, Math.min(500, rect.bottom - e.clientY));
+    pEl.style.height = newH + 'px';
+  });
+
+  document.addEventListener('mouseup', function() {
+    pDragging = false;
+  });
+
+  // run on load
+  buildEditor();
+  setTimeout(drawMinimap, 50);
+  window.addEventListener('resize', drawMinimap);
+
+</script>
+
+</body>
+</html>

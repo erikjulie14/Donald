@@ -1,0 +1,668 @@
+/* style.css - Tobenna vscode project */
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #1e1e1e;
+  color: #ccc;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+  height: 100vh;
+
+
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* ---- title bar ---- */
+
+#titlebar {
+  background-color: #3c3c3c;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.tb-icon {
+  width: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tb-icon img {
+  width: 16px;
+  height: 16px;
+}
+
+/* using a div since i couldnt get the actual icon */
+.tb-icon-placeholder {
+  width: 16px;
+  height: 16px;
+  background: #007acc;
+  border-radius: 2px;
+}
+
+.tb-menus {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  height: 100%;
+}
+
+.tb-menu {
+  padding: 0px 8px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  color: #ccc;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tb-menu:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+.tb-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  color: #ccc;
+  pointer-events: none;
+}
+
+.tb-controls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.tb-btn {
+  width: 46px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #ccc;
+}
+
+.tb-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.tb-btn.close:hover {
+  background: #e81123;
+}
+
+.tb-btn svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* ---- main section ---- */
+
+#main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ---- activity bar ---- */
+
+#activitybar {
+  width: 48px;
+  background: #333333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  border-right: 1px solid #252526;
+}
+
+.act-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding-top: 2px;
+}
+
+.act-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 4px;
+}
+
+.act-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #858585;
+  position: relative;
+}
+
+.act-icon:hover {
+  color: #ccc;
+}
+
+.act-icon.active {
+  color: #ffffff;
+  border-left: 2px solid white;
+}
+
+.act-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---- sidebar ---- */
+
+#sidebar {
+  width: 240px;
+  background: #252526;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 1px solid #1e1e1e;
+  overflow: hidden;
+}
+
+.sidebar-title {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #bbbbbb;
+  padding: 8px 12px 4px 12px;
+  letter-spacing: 0.08em;
+}
+
+.sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #424242;
+}
+
+/* section header like "OPEN EDITORS" */
+.tree-section {
+  display: flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #bbbbbb;
+  cursor: pointer;
+  height: 22px;
+  letter-spacing: 0.06em;
+}
+
+.tree-section:hover {
+  background: #2a2d2e;
+}
+
+.section-arrow {
+  font-size: 9px;
+  color: #999;
+  margin-right: 3px;
+  transition: transform 0.1s;
+}
+
+.section-arrow.open {
+  transform: rotate(90deg);
+}
+
+/* individual file rows */
+.tree-row {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding-right: 8px;
+  cursor: pointer;
+  color: #ccc;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tree-row:hover {
+  background: #2a2d2e;
+}
+
+.tree-row.selected {
+  background: #37373d;
+}
+
+.tree-file-icon {
+  width: 18px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+.tree-file-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tree-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- resize handle between sidebar and editor ---- */
+
+#resize-handle {
+  width: 4px;
+  cursor: col-resize;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+#resize-handle:hover {
+  background: #007acc;
+}
+
+/* ---- editor area ---- */
+
+#editor-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #1e1e1e;
+}
+
+/* tab bar */
+#tabs {
+  height: 35px;
+  background: #252526;
+  display: flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+  border-bottom: 1px solid #1e1e1e;
+  overflow: hidden;
+}
+
+.tab {
+  height: 35px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 12px;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+  border-right: 1px solid #1e1e1e;
+  flex-shrink: 0;
+}
+
+.tab.active {
+  background: #1e1e1e;
+  color: #ffffff;
+  border-top: 1px solid #007acc;
+}
+
+.tab.inactive {
+  background: #2d2d2d;
+  color: #8b8b8b;
+}
+
+.tab.inactive:hover {
+  background: #2a2a2a;
+  color: #ccc;
+}
+
+.tab-icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.tab-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tab-close {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #999;
+  opacity: 0;
+}
+
+.tab:hover .tab-close,
+.tab.active .tab-close {
+  opacity: 1;
+}
+
+.tab-close:hover {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+/* breadcrumb */
+#breadcrumb {
+  height: 22px;
+  background: #1e1e1e;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 4px;
+  font-size: 12px;
+  border-bottom: 1px solid #1a1a1a;
+  flex-shrink: 0;
+  color: #ccc;
+}
+
+.bc {
+  color: #999;
+  cursor: pointer;
+}
+.bc:hover { color: #ccc; }
+.bc.current { color: #ccc; }
+.bc-sep { color: #666; }
+
+/* editor + minimap wrapper */
+#editor-wrap {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* code scroll area */
+#code-scroll {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+}
+
+#code-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+#code-scroll::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 3px;
+}
+#code-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+#code-inner {
+  display: flex;
+  min-width: 100%;
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 19px;
+  padding-bottom: 300px;
+}
+
+/* line number gutter */
+#gutter {
+  width: 50px;
+  background: #1e1e1e;
+  text-align: right;
+  padding-right: 12px;
+  flex-shrink: 0;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+
+}
+
+.ln {
+  display: block;
+  height: 19px;
+  line-height: 19px;
+  font-size: 12px;
+  color: #5a5a5a;
+}
+
+.ln.active {
+  color: #c6c6c6;
+}
+
+/* code lines */
+#code-lines {
+  padding: 0 14px;
+}
+
+.cl {
+  display: block;
+  height: 19px;
+  line-height: 19px;
+  white-space: pre;
+}
+
+.cl.current {
+  background: #282828;
+}
+
+/* blinking text cursor */
+.cl.current::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 13px;
+  background: #aeafad;
+  vertical-align: text-bottom;
+  margin-left: 1px;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* minimap */
+#minimap {
+  width: 90px;
+  background: #1e1e1e;
+  border-left: 1px solid #1a1a1a;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+#minimap canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.minimap-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: rgba(121, 121, 121, 0.15);
+  pointer-events: none;
+}
+
+/* ---- panel resize ---- */
+
+#panel-resize {
+  height: 4px;
+  background: transparent;
+  cursor: row-resize;
+  flex-shrink: 0;
+}
+
+#panel-resize:hover {
+  background: #007acc;
+}
+
+/* ---- panel (terminal area) ---- */
+
+#panel {
+  height: 200px;
+  background: #1e1e1e;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-top: 1px solid #252526;
+}
+
+#panel-tabs {
+  height: 35px;
+  background: #252526;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid #1e1e1e;
+  flex-shrink: 0;
+}
+
+.ptab {
+  height: 35px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  cursor: pointer;
+  color: #999;
+}
+
+.ptab:hover {
+  color: #ccc;
+}
+
+.ptab.active {
+  color: #ccc;
+  border-top: 1px solid #007acc;
+  background: #1e1e1e;
+}
+
+.panel-buttons {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  gap: 2px;
+}
+
+.pbtn {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #999;
+  border-radius: 3px;
+}
+
+.pbtn:hover {
+  background: rgba(255,255,255,0.08);
+  color: #ccc;
+}
+
+.pbtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* terminal output */
+#terminal {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 12px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+#terminal::-webkit-scrollbar { width: 8px; }
+#terminal::-webkit-scrollbar-thumb { background: #424242; }
+
+.t { display: block; white-space: pre-wrap; }
+.t-prompt { color: #4ec9b0; }
+.t-cmd    { color: #cccccc; }
+.t-ok     { color: #89d185; }
+.t-muted  { color: #666; }
+.t-path   { color: #9cdcfe; }
+
+/* blinking terminal cursor block */
+.t-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  background: #ccc;
+  vertical-align: text-bottom;
+  margin-left: 1px;
+  animation: blink 1s step-end infinite;
+}
+
+/* ---- status bar ---- */
+
+#statusbar {
+  height: 22px;
+  background: #007acc;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.st {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  height: 100%;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.st:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.st svg { width: 13px; height: 13px; }
+
+.st-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+#st-ln { /* will be updated by js */ }
